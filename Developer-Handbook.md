@@ -27,6 +27,7 @@
 
 1. Service Chart – [README]()
 1. File Organization – [README]()
+1. JavaScript and Angular – [Style Guide]()
 1. UI Components – [Modals]() | [Tabs]() | [Sheets]() | [Dialogs]() | [Nav]() | [Drawer]()
 1. Stylesheets – [Style Guide](https://github.com/PRX/www.prx.org/wiki/CSS-Style-Guide) | [Responsive Design]()
 1. Creating Static Pages
