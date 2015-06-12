@@ -32,7 +32,7 @@ Uploading a file will generally be the result of a user selecting a file or file
 
 From a user's perspective, there are any number of ways that the file picker could be triggered. The most common ways would be a button or a drag-and-drop target area. In both cases, the modal UI will be presented to the user. File selection is a single-stage process. Whether the file is being dropped onto the modal or being selected from a native file picker, as soon as the user action is completed it will passed to the file handler (i.e. the files are not staged and then confirmed). The user also has the option of closing the modal without selecting any files. The file 
 
-Th function used to display the modal returns a promise, which makes it easy to define how the selected files will get handled. In many cases it makes sense to immediately begin uploading the file(s), but the file picker could be used to stage files before uploading, load a file into a sound or image editor, etc.
+The function used to display the modal returns a promise, which makes it easy to define how the selected files will get handled. In many cases it makes sense to immediately begin uploading the file(s), but the file picker could be used to stage files before uploading, load a file into a sound or image editor, etc.
 
 A simple example of selecting files for upload would look like this:
 
