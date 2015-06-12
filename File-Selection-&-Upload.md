@@ -53,3 +53,7 @@ The `selectFiles()` function takes two optional arguments: `accept` and `multipl
 `accept` takes an enumerated type value that represents classes of file types. They include `PRXFilePicker.mediaTypes.image`, `PRXFilePicker.mediaTypes.audio`, and ``PRXFilePicker.mediaTypes.multimedia`. When This option is set, the service will set the necessary properties on any native file pickers that are displayed, and performs validation on files that are dropped onto the UI.
 
 `multiple` is a boolean that determines if the file picker should allow multiple files. This value gets forwarded to native file pickers, and enforced the limit on any files that are passed to the file handler (all files except the first are discarded if the value is `false`).
+
+## Window Drop Target
+
+There is special-case file selector that is bound to the `dragover` event on the app's `<body>` element. It is mainly intended to allow a user to begin the story creation process from anywhere. In some cases it is disabled, which can be done by calling `preventDefault()` on the `dragOver` event on `$scope`.
