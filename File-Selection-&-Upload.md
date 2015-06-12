@@ -46,7 +46,7 @@ A simple example of selecting files for upload would look like this:
 }
 ```
 
-## Options
+### Options
 
 The `selectFiles()` function takes two optional arguments: `accept` and `multiple`. 
 
