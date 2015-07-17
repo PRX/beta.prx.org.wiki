@@ -1,0 +1,9 @@
+This is a high-level overview of the way in which podcasts are created and hosted using prx.org. The system utilizes a variety of APIs, services and microservices, both from PRX and third parties, like AWS.
+
+Podcasts are `Series` in the CMS. Many podcast details are inherited from the series object, though there are additional podcast-specific data that are maintained by the Feeder service.
+
+Podcast episodes are `Story` objects in the CMS. They can only be created and managed through prx.org version 4. Older versions of prx.org essentially ignore podcasts episodes, even though they live in the same database and share a type.
+
+When a podcast episode audio file is dropped onto prx.org, it initiates the episode creation process. Episode details, such as title and description, are defined by the user. The audio file is automatically uploaded as soon as it is dropped onto the website. The upload is **signed** by the PRX upload signing service (upload.prx.org) using an AWS access key that has S3 permissions. The signature is used by Evaporate to get the file into an S3 bucket without the Angular frontend needing to ship with any sensitive credentials. Once the upload is complete the frontend creates a `Story` on the CMS with the location of the audio.
+
+Whenever a series or story associated with a podcast is updated, Feeder is notified through a messaging system. When Feeder receives such a message, it does work to make sure the RSS feed and CDN are up to date. Feeder sends a message to Fixer to copy the audio file from the S3 bucket it was uploaded to, to another bucket that is configured as a pull source for the Highwinds CDN. The `f.prxu.org` is a CNAME associated with the CDN configured for use with PRX podcast services.
